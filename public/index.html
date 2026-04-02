@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Road Trip Scavenger</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <section id="setup" class="card">
+        <h1>Road Trip Scavenger</h1>
+        <label>Name <input id="name" maxlength="20" placeholder="Guest name" /></label>
+        <label>Target score <input id="target" type="number" min="1" max="200" value="10" /></label>
+        <label>Region
+          <select id="region">
+            <option value="all">All US</option>
+            <option value="northeast">Northeast</option>
+            <option value="south">South</option>
+            <option value="midwest">Midwest</option>
+            <option value="west">West</option>
+          </select>
+        </label>
+        <div class="row">
+          <button id="create">Create Room</button>
+          <input id="roomCode" placeholder="Room code" maxlength="6" />
+          <button id="join">Join</button>
+        </div>
+        <p id="error" class="error"></p>
+      </section>
+
+      <section id="game" class="hidden">
+        <header class="card">
+          <h2 id="roomTitle">Room</h2>
+          <div class="panel" id="panel"></div>
+          <div class="row">
+            <button id="startBtn">Start Game</button>
+            <button id="newGameBtn" class="hidden">New Game</button>
+          </div>
+        </header>
+
+        <section class="card">
+          <h3>Your 4x4 Board</h3>
+          <div id="board" class="board"></div>
+        </section>
+
+        <section class="card">
+          <h3>Claim Confirmations</h3>
+          <div id="claims"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
